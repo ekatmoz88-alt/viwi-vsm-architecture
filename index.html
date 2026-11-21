@@ -6,17 +6,56 @@
   <meta name="description" content="Sanitized architecture documentation for the real VIWI/VSM service-mapping and code-generation project.">
   <title>VIWI / VSM — Architecture Documentation</title>
   <style>
-    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2d3d;background:#f4f7fb;--muted:#63758a;--line:#dce5ee;--blue:#1769aa}
-    *{box-sizing:border-box}body{margin:0}.wrap{max-width:1120px;margin:auto;padding:42px 22px 64px}
-    .eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:750;color:var(--blue);text-transform:uppercase}
-    h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1.5px;margin:10px 0 12px;color:#17283d}
-    h2{font-size:20px;margin:0 0 12px;color:#20364d}p{line-height:1.7;color:#53677d}
-    .lead{font-size:16px;max-width:850px}.notice{padding:16px 18px;border:1px solid #e8d7ae;background:#fffaf0;border-radius:10px;color:#735a25;line-height:1.65;margin:24px 0}
-    .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:24px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 3px 12px #1e34450a}
-    .diagram{overflow-x:auto;min-height:130px}.diagram svg{max-width:100%;height:auto}.meta{font-size:12px;color:var(--muted)}
-    a{color:var(--blue)}footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;font-size:12px;color:var(--muted)}
-    @media(min-width:850px){.grid{grid-template-columns:1fr 1fr}.panel:first-child{grid-column:1/-1}}
-  </style>
+:root {
+  color-scheme: light;
+  --blue: #455a64;
+  --blue-dark: #37474f;
+  --blue-soft: #e0f2f1;
+  --ink: #263238;
+  --text: #37474f;
+  --muted: #607d8b;
+  --line: #e0e0e0;
+  --surface: #ffffff;
+  --surface-soft: #f5f7f8;
+  --shadow: 0 1px 3px rgba(0, 0, 0, .06);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--surface);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--surface); color: var(--text); font: 14px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+.wrap { width: min(1080px, 100%); margin: 0 auto; padding: 38px 28px 58px; }
+.eyebrow { margin: 0 0 10px; color: #00838f; font-size: 10px; letter-spacing: .12em; font-weight: 750; text-transform: uppercase; }
+h1, h2 { color: var(--ink); line-height: 1.25; }
+h1 { max-width: 820px; margin: 0 0 12px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.03em; font-weight: 400; }
+h2 { margin: 0 0 12px; font-size: 18px; font-weight: 400; }
+p { color: #526174; line-height: 1.65; }
+.lead { max-width: 850px; margin: 0; font-size: 15px; }
+.notice { margin: 22px 0; padding: 15px 18px; border: 1px solid #e5d8b8; border-left: 3px solid #c49a4a; border-radius: 0 2px 2px 0; background: #fffaf0; color: #735a25; line-height: 1.65; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.panel { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); box-shadow: var(--shadow); }
+.panel:first-child { grid-column: 1 / -1; }
+.panel .eyebrow { margin-bottom: 8px; }
+.diagram { min-height: 130px; overflow-x: auto; padding: 8px 0; }
+.diagram svg { max-width: 100%; height: auto; }
+.meta { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { color: var(--blue-dark); text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid #8bb8f2; outline-offset: 3px; border-radius: 2px; }
+footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+footer p { margin: 5px 0; color: var(--muted); font-size: 12px; }
+@media (max-width: 680px) {
+  .wrap { padding: 30px 18px 46px; }
+  .grid { grid-template-columns: 1fr; }
+  .panel:first-child { grid-column: auto; }
+  .panel { padding: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
     mermaid.initialize({startOnLoad:true,theme:'neutral',securityLevel:'strict',flowchart:{curve:'basis'}});
