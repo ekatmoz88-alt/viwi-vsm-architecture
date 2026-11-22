@@ -55,6 +55,21 @@ footer p { margin: 5px 0; color: var(--muted); font-size: 12px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Shared portfolio documentation shell */
+.topbar{position:sticky;top:0;z-index:30;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#37474f;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.topbar a{color:#fff;font-size:12px}.topbar strong{color:#fff;font-size:13px;font-weight:650}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1440px;margin:0 auto}
+.sidebar{position:sticky;top:48px;align-self:start;height:calc(100vh - 48px);overflow:auto;padding:24px 16px 32px 20px;background:#f5f7f8;border-right:1px solid #e0e0e0}
+.sidebar p{margin:0 0 10px;color:#607d8b;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.sidebar a{display:block;padding:6px 9px;border-radius:2px;color:#455a64;font-size:12px}
+.sidebar a:hover{background:#e8eef0;color:#263238;text-decoration:none}
+.content{min-width:0}.content .wrap{width:100%;max-width:1080px;padding:32px 40px 58px}
+.content h1{font-size:clamp(25px,2.4vw,30px);font-weight:400;letter-spacing:0}
+.content h2{font-size:20px;font-weight:400}
+.content .panel{border-radius:2px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{position:static;height:auto;overflow:visible;padding:10px 18px;border-right:0;border-bottom:1px solid #e0e0e0}.sidebar nav{display:flex;flex-wrap:wrap;gap:3px 8px}.content .wrap{padding:24px 20px 48px}}
+
 </style>
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
@@ -62,6 +77,8 @@ footer p { margin: 5px 0; color: var(--muted); font-size: 12px; }
   </script>
 </head>
 <body>
+<header class="topbar"><strong>VIWI / VSM · Architecture Documentation</strong><a href="https://github.com/ekatmoz88-alt/viwi-vsm-architecture">GitHub repository ↗</a></header>
+<div class="layout"><aside class="sidebar"><p>Documentation</p><nav><a href="./">Overview</a><a href="./docs/architecture.md">Architecture</a><a href="./docs/evidence-and-scope.md">Evidence and scope</a><a href="./diagrams/reference-architecture.mmd">Reference architecture</a><a href="./diagrams/generic-generation-pipeline.mmd">Generation pipeline</a><a href="./diagrams/mapping-data-flow.mmd">Mapping data flow</a><a href="./diagrams/quality-gates.mmd">Quality gates</a></nav></aside><div class="content">
 <main class="wrap">
   <p class="eyebrow">Technical documentation · Real project architecture</p>
   <h1>Service Mapping &amp; Code Generation</h1>
@@ -134,5 +151,6 @@ flowchart TD
     <p><a href="README.md">Repository overview</a> · <a href="docs/architecture.md">Architecture notes</a> · <a href="docs/evidence-and-scope.md">Evidence and limitations</a></p>
   </footer>
 </main>
+</div></div>
 </body>
 </html>
