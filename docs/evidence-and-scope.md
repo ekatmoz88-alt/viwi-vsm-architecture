@@ -2,31 +2,24 @@
 
 ## What this portfolio item is
 
-This repository documents the real VIWI/VSM project. The public version is sanitized and uses generalized terminology to describe the documented service-mapping, validation, transformation and code-generation workflow.
+This repository is a generic technical demonstration of model mapping, validation, transformation and code generation. It is not presented as documentation of a real customer, product or deployment.
 
 ## Publication boundaries
 
-This public repository is a technical documentation artefact for a real project. It is not an official vendor publication and does not reproduce confidential source material. Physical installation topology, restricted configuration and proprietary identifiers are omitted.
-
-## Evidence policy
-
-The diagrams and descriptions are based on real project materials. Public labels are generalized and restricted identifiers, schemas, file paths, configuration keys, error codes, tickets, customer information and deployment details are omitted.
+The public material contains generalized diagrams and explanatory text only. It does not include proprietary source files, manuals, schemas, configuration data, identifiers, logs, customer information or deployment details.
 
 ## Verification status
-
 | Topic | Status |
 |---|---|
-| Service-mapping workflow | Documented from project materials |
-| Validation and generation pipeline | Documented at logical level |
-| Product-specific component identifiers | Generalized in public version |
-| Physical installation topology | Not reproduced |
-| Restricted algorithms and configuration | Not published |
-| Compatibility with a particular release | Requires version-specific project evidence |
+| Model-mapping workflow | Illustrative |
+| Validation and generation pipeline | Described at conceptual level |
+| Product-specific identifiers | Not included |
+| Physical installation topology | Not included |
+| Restricted algorithms and configuration | Not included |
+| Compatibility with a particular release | Not claimed |
 
-## Publication boundary
-
-Do not add original manuals, source files, extracted text, screenshots, proprietary schemas, logs or other restricted artifacts to this repository unless publication rights have been explicitly established.
+## Evidence policy
+All examples are synthetic. Do not add original manuals, source files, screenshots, proprietary schemas, logs or restricted artefacts without explicit publication rights.
 
 ## Disclaimer
-
-The diagrams and descriptions are sanitized technical documentation for the real project. They are not operational instructions for changing a live installation.
+The diagrams are educational architecture examples, not operational instructions for a live installation.
